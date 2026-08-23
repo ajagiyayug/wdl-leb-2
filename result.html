@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semester Result - StudentHub</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">🎓 StudentHub</div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="result.html" class="active">Semester Result</a></li>
+        <li><a href="fees.html">Pay Fees</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Semester Result</h1>
+      <div class="card" style="margin-top: 1.5rem;">
+        <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+          <div class="form-group" style="margin:0; flex:1; min-width: 200px;">
+            <label>Select Semester</label>
+            <select id="sem-select" class="form-control" onchange="loadResults()">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3" selected>Semester 3</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()">Download Marksheet</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Grade Point</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="result-table">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const results = {
+      1: [{ sub: 'Mathematics I', grade: 'A', status: 'Pass' }, { sub: 'Physics', grade: 'B+', status: 'Pass' }],
+      2: [{ sub: 'Data Structures', grade: 'A+', status: 'Pass' }, { sub: 'Digital Logic', grade: 'A', status: 'Pass' }],
+      3: [{ sub: 'Database Management', grade: 'O', status: 'Pass' }, { sub: 'Operating Systems', grade: 'A', status: 'Pass' }]
+    };
+
+    function loadResults() {
+      const sem = document.getElementById('sem-select').value;
+      const tbody = document.getElementById('result-table');
+      tbody.innerHTML = '';
+      results[sem].forEach(r => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${r.sub}</strong></td>
+            <td>${r.grade}</td>
+            <td><span class="badge badge-success">${r.status}</span></td>
+          </tr>
+        `;
+      });
+    }
+    loadResults();
+  </script>
+</body>
+</html>

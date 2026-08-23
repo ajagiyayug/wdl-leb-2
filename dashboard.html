@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - StudentHub</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">🎓 StudentHub</div>
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="result.html">Semester Result</a></li>
+        <li><a href="fees.html">Pay Fees</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>Dashboard Overview</h1>
+        <span>Welcome back, <strong>Rahul Sharma</strong></span>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Overall CGPA</p>
+          <h2 style="font-size: 2.5rem; color: var(--primary); margin-top: 0.5rem;">8.75</h2>
+        </div>
+        <div class="card">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Overall Attendance</p>
+          <h2 style="font-size: 2.5rem; color: var(--success); margin-top: 0.5rem;">82.5%</h2>
+        </div>
+        <div class="card">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Pending Fees</p>
+          <h2 style="font-size: 2.5rem; color: var(--danger); margin-top: 0.5rem;">₹12,500</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Announcements</h3>
+        <p style="margin-top: 1rem; color: var(--text-muted);">Mid-semester exams start next Monday. Check announcements for the revised timetable.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
